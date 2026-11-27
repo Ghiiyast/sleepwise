@@ -1,0 +1,54 @@
+{% extends "prediksi/base.html" %}
+
+{% block title %}Hasil Prediksi - SleepWise{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Hasil Prediksi</h1>
+
+  <div class="hasil hasil-{{ kategori|lower }}">
+    <p>Kategori kualitas tidur:</p>
+    <h2>{{ kategori }}</h2>
+  </div>
+
+  <p>
+    {% if kategori == "Baik" %}
+      Berdasarkan data yang kamu isi, pola hidupmu mirip dengan orang-orang yang kualitas tidurnya baik.
+    {% elif kategori == "Sedang" %}
+      Berdasarkan data yang kamu isi, pola hidupmu mirip dengan orang-orang yang kualitas tidurnya sedang.
+    {% else %}
+      Berdasarkan data yang kamu isi, pola hidupmu mirip dengan orang-orang yang kualitas tidurnya rendah.
+    {% endif %}
+  </p>
+
+  <h2>Rekomendasi Pola Hidup</h2>
+  <ul class="daftar-saran">
+    {% for s in saran %}
+      <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+
+  <p class="catatan">
+    Rekomendasi ini dibuat dengan aturan sederhana (if-else) dan bersifat
+    edukatif, bukan saran medis.
+  </p>
+
+  <h3>Data yang kamu isi</h3>
+  <ul>
+    <li>Usia: {{ data.usia }} tahun</li>
+    <li>Durasi tidur: {{ data.durasi_tidur }} jam</li>
+    <li>Tingkat stres: {{ data.stres }} / 10</li>
+    <li>Aktivitas fisik: {{ data.aktivitas }} menit per hari</li>
+    <li>Langkah harian: {{ data.langkah }}</li>
+  </ul>
+
+  <p class="catatan">
+    Hasil ini adalah perkiraan dari model Decision Tree yang dilatih dengan
+    Sleep Health and Lifestyle Dataset (Kaggle) dan jumlah datanya relatif kecil.
+    Prediksi kategori Rendah sangat terbatas karena contoh datanya hanya sedikit.
+    SleepWise bukan alat diagnosis medis.
+  </p>
+
+  <a class="btn" href="{% url 'prediksi' %}">Coba Lagi</a>
+</section>
+{% endblock %}

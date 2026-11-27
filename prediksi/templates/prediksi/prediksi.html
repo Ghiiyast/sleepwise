@@ -1,0 +1,29 @@
+{% extends "prediksi/base.html" %}
+
+{% block title %}Prediksi Tidur - SleepWise{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Prediksi Kualitas Tidur</h1>
+  <p>Isi data pola hidupmu di bawah ini, lalu tekan tombol prediksi.</p>
+
+  <form method="post" class="form-prediksi">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="baris-form">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn">Prediksi Sekarang</button>
+  </form>
+
+  <p class="catatan">
+    Catatan: model dilatih dari data dengan usia sekitar 27-59 tahun, durasi tidur 5,8-8,5 jam,
+    dan stres 3-8. Isian di luar rentang itu membuat prediksi kurang andal.
+  </p>
+</section>
+{% endblock %}

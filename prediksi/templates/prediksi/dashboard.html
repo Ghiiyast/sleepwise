@@ -1,0 +1,30 @@
+{% extends "prediksi/base.html" %}
+
+{% block title %}Dashboard - SleepWise{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>SleepWise</h1>
+  <p class="subjudul">Klasifikasi kualitas tidur dan rekomendasi pola hidup sehat.</p>
+  <p>
+    Masukkan data pola hidupmu, lalu SleepWise memperkirakan kualitas tidurmu
+    (Rendah, Sedang, atau Baik) memakai Machine Learning.
+  </p>
+  <a class="btn" href="{% url 'prediksi' %}">Mulai Prediksi</a>
+</section>
+
+<section class="kartu-grup">
+  <div class="kartu">
+    <h3>1. Isi data</h3>
+    <p>Usia, durasi tidur, tingkat stres, aktivitas fisik, dan langkah harian.</p>
+  </div>
+  <div class="kartu">
+    <h3>2. Lihat prediksi</h3>
+    <p>Model Decision Tree menentukan kategori kualitas tidurmu.</p>
+  </div>
+  <div class="kartu">
+    <h3>3. Dapat rekomendasi</h3>
+    <p>Saran pola hidup sederhana sesuai kondisi yang kamu isi.</p>
+  </div>
+</section>
+{% endblock %}

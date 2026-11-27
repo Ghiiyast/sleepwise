@@ -1,0 +1,17 @@
+Data latih: 84, data uji: 22
+Akurasi: 81.82%
+
+              precision    recall  f1-score   support
+
+      Rendah       0.00      0.00      0.00         0
+      Sedang       0.91      0.77      0.83        13
+        Baik       0.80      0.89      0.84         9
+
+    accuracy                           0.82        22
+   macro avg       0.57      0.55      0.56        22
+weighted avg       0.86      0.82      0.84        22
+
+Confusion matrix (Rendah, Sedang, Baik):
+[[ 0  0  0]
+ [ 1 10  2]
+ [ 0  1  8]]

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SleepWise{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'prediksi/css/style.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{% url 'dashboard' %}">SleepWise</a>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'prediksi' %}">Prediksi</a>
+        <a href="{% url 'dataset' %}">Dataset</a>
+        <a href="{% url 'tentang' %}">Tentang</a>
+      </nav>
+    </details>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>SleepWise adalah proyek belajar menggunakan Sleep Health and Lifestyle Dataset (Kaggle). Aplikasi ini bukan alat diagnosis medis.</p>
+  </footer>
+</body>
+</html>

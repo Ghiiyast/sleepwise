@@ -1,0 +1,89 @@
+{% extends "prediksi/base.html" %}
+
+{% block title %}Dataset - SleepWise{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Dataset SleepWise</h1>
+  <p>Jelajahi data bersih yang digunakan untuk membangun klasifikasi kualitas tidur.</p>
+
+  <div class="kartu-grup metadata-grid">
+    <article class="kartu">
+      <span class="metadata-label">Nama file</span>
+      <strong class="metadata-value file-name">{{ nama_file }}</strong>
+    </article>
+    <article class="kartu">
+      <span class="metadata-label">Baris asli</span>
+      <strong class="metadata-value">{{ jumlah_asli }} data</strong>
+    </article>
+    <article class="kartu">
+      <span class="metadata-label">Setelah hapus duplikat</span>
+      <strong class="metadata-value">{{ jumlah_bersih }} data</strong>
+    </article>
+    <article class="kartu">
+      <span class="metadata-label">Kolom model</span>
+      <strong class="metadata-value">{{ jumlah_fitur }} fitur + 1 target</strong>
+    </article>
+  </div>
+
+  <a class="btn" href="{% url 'unduh_dataset' %}">Unduh CSV Asli</a>
+
+  <hr class="pemisah">
+
+  <h2>Filter Data</h2>
+  <form method="get" action="{% url 'dataset' %}" class="filter-form">
+    <div class="filter-grid">
+      {% for field in form %}
+        <div class="baris-form">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}
+            <span class="error">{{ error }}</span>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn">Terapkan Filter</button>
+    <a class="btn btn-secondary" href="{% url 'dataset' %}">Reset</a>
+  </form>
+
+  <hr class="pemisah">
+
+  <h2>Preview Data Bersih</h2>
+  <p class="catatan">
+    Menampilkan {{ jumlah_tampil }} dari {{ jumlah_bersih }} baris bersih.
+  </p>
+  <div class="tabel-scroll">
+    <table class="tabel-evaluasi">
+      <thead>
+        <tr>
+          <th>Usia</th>
+          <th>Durasi tidur (jam)</th>
+          <th>Tingkat stres</th>
+          <th>Aktivitas fisik (menit/hari)</th>
+          <th>Langkah harian</th>
+          <th>Skor kualitas tidur</th>
+          <th>Kategori target</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.usia }}</td>
+            <td>{{ row.durasi_tidur|floatformat:1 }}</td>
+            <td>{{ row.stres }}</td>
+            <td>{{ row.aktivitas }}</td>
+            <td>{{ row.langkah }}</td>
+            <td>{{ row.skor_tidur }}</td>
+            <td>{{ row.kategori }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7">Tidak ada data yang sesuai dengan filter.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

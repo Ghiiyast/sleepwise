@@ -1,0 +1,76 @@
+{% extends "prediksi/base.html" %}
+
+{% block content %}
+<h1>Tentang SleepWise</h1>
+
+<h2>Apa itu SleepWise?</h2>
+<p>
+  SleepWise adalah aplikasi web edukatif untuk memperkirakan kategori kualitas
+  tidur (Rendah, Sedang, Baik) dari lima data gaya hidup, lalu memberi saran
+  pola hidup sehat. Proyek ini dibuat untuk tugas UAS.
+</p>
+
+<h2>Alur Sistem</h2>
+<ol>
+  <li>Pengguna mengisi form: usia, durasi tidur, tingkat stres, aktivitas fisik, dan langkah harian.</li>
+  <li>Data diteruskan ke model <strong>Decision Tree Classifier</strong> yang sudah dilatih.</li>
+  <li>Model memprediksi kategori kualitas tidur: Rendah, Sedang, atau Baik.</li>
+  <li>Aturan <strong>if-else</strong> (bukan Machine Learning) menyusun saran pola hidup dari input dan hasil prediksi.</li>
+  <li>Hasil dan saran ditampilkan di halaman Hasil Prediksi.</li>
+</ol>
+
+<h2>Dataset dan Lisensi</h2>
+<ul>
+  <li><strong>Dataset:</strong> Sleep Health and Lifestyle Dataset (Kaggle)</li>
+  <li><strong>Lisensi:</strong> CC0: Public Domain</li>
+  <li><strong>Fitur input:</strong> Age, Sleep Duration, Stress Level, Physical Activity Level, Daily Steps</li>
+  <li><strong>Target:</strong> Quality of Sleep, dikelompokkan menjadi
+      Rendah (&le; 4), Sedang (5&ndash;7), dan Baik (&gt; 7)</li>
+  <li><strong>Jumlah data:</strong> setelah baris duplikat dihapus, tersisa 106 baris
+      (Sedang 60, Baik 44, Rendah 2)</li>
+</ul>
+<p class="catatan">
+  Dataset ini tidak menjelaskan secara rinci bagaimana datanya dikumpulkan,
+  sehingga hasilnya sebaiknya tidak dianggap mewakili populasi sebenarnya.
+</p>
+
+<h2>Hasil Evaluasi Model</h2>
+<p>
+  Data dibagi 80% untuk latih (84 data) dan 20% untuk uji (22 data).
+  Model: Decision Tree dengan <code>max_depth=3</code> dan <code>class_weight="balanced"</code>.
+</p>
+<p><strong>Akurasi pada data uji: 81,82%</strong></p>
+
+<table class="tabel-evaluasi">
+  <thead>
+    <tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Jumlah data uji</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Rendah</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0</td></tr>
+    <tr><td>Sedang</td><td>0,91</td><td>0,77</td><td>0,83</td><td>13</td></tr>
+    <tr><td>Baik</td><td>0,80</td><td>0,89</td><td>0,84</td><td>9</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Fitur yang paling berpengaruh pada model: Durasi Tidur (0,882) dan
+  Tingkat Stres (0,118). Tiga fitur lain tidak dipakai oleh pohon (0,000).
+</p>
+
+<h2>Keterbatasan</h2>
+<ul>
+  <li>Data hanya 106 baris dan data uji hanya 22, jadi angka akurasi bisa berubah cukup banyak jika data dibagi dengan cara lain.</li>
+  <li>Kelas <strong>Rendah</strong> hanya punya 2 contoh data dan tidak ada di data uji. Kemampuan model mengenali kelas ini <strong>tidak dapat dinilai</strong>, dan prediksi Rendah tidak dapat diandalkan.</li>
+  <li>Model sangat bergantung pada durasi tidur; faktor lain hampir tidak berpengaruh.</li>
+  <li>Ambang batas pada saran (misalnya 6 jam tidur atau stres 7) adalah aturan sederhana buatan pengembang, bukan hasil model.</li>
+</ul>
+
+<h2>Disclaimer</h2>
+<p class="catatan">
+  SleepWise bersifat edukatif dan <strong>bukan alat diagnosis atau saran medis</strong>.
+  Jika kamu mengalami gangguan tidur yang berkepanjangan, konsultasikan
+  dengan dokter atau tenaga kesehatan.
+</p>
+
+<a class="tombol" href="{% url 'prediksi' %}">Coba Prediksi</a>
+{% endblock %}
